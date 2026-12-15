@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Conectando o TikTok…</title>
+</head>
+<body style="font-family:system-ui;max-width:520px;margin:12vh auto;padding:0 20px">
+<h1 style="font-size:22px">Conectando o TikTok ao painel…</h1>
+<p id="msg">Voltando ao painel da loja neste computador.</p>
+<script>
+  // Só usado se o app estiver cadastrado como "Web" no portal do TikTok (retorno https obrigatório).
+  // Repassa code e state ao painel local; o painel confere o state e troca o código pelo token.
+  (function () {
+    var PAINEL = 'http://127.0.0.1:8765/api/tiktok/retorno/';
+    var q = new URLSearchParams(location.search);
+    if (!q.get('state')) { document.getElementById('msg').textContent = 'Retorno inválido. Volte ao painel e clique em Conectar TikTok.'; return; }
+    var ida = new URLSearchParams();
+    ['code', 'state', 'error'].forEach(function (k) { if (q.get(k)) ida.set(k, q.get(k)); });
+    location.replace(PAINEL + '?' + ida.toString());
+  })();
+</script>
+</body>
+</html>

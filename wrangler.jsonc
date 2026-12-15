@@ -1,0 +1,7 @@
+// Hospedagem na Cloudflare (Workers Static Assets). Só arquivos estáticos, sem código.
+// Não apague: o publicador do site preserva este arquivo e o .assetsignore.
+{
+  "name": "tati-semijoias-app",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": ".", "html_handling": "auto-trailing-slash" }
+}
